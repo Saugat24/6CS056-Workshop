@@ -1,52 +1,52 @@
+<x-layouts.app title="Student Details">
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
+    <h1>Student Details</h1>
 
-<h1>Student Details</h1>
+    <div class="details">
 
-@if(session('success'))
-    <p style="color:green">{{ session('success') }}</p>
-@endif
+        <p>
+            <strong>ID:</strong>
+            {{ $student->id }}
+        </p>
 
-<p>
-    <strong>ID:</strong>
-    {{ $student->id }}
-</p>
+        <p>
+            <strong>Name:</strong>
+            {{ $student->name }}
+        </p>
 
-<p>
-    <strong>Name:</strong>
-    {{ $student->name }}
-</p>
+        <p>
+            <strong>Email:</strong>
+            {{ $student->email }}
+        </p>
 
-<p>
-    <strong>Email:</strong>
-    {{ $student->email }}
-</p>
+        <p>
+            <strong>Phone:</strong>
+            {{ $student->phone }}
+        </p>
 
-<p>
-    <strong>Phone:</strong>
-    {{ $student->phone }}
-</p>
+        <p>
+            <strong>Address:</strong>
+            {{ $student->address ?? 'Not provided' }}
+        </p>
 
-<p>
-    <strong>Address:</strong>
-    {{ $student->address }}
-</p>
+        <p>
+            <strong>Date of Birth:</strong>
+            {{ $student->date_of_birth?->format('d M Y') ?? 'Not provided' }}
+        </p>
 
-<p>
-    <strong>Date of Birth:</strong>
-    {{ $student->date_of_birth }}
-</p>
+        <p>
+            <strong>Age:</strong>
+            {{ $student->age ?? 'Not available' }}
+        </p>
 
-<a href="/students/{{ $student->id }}/edit">Edit Student</a>
+    </div>
 
-<br><br>
+    <a href="{{ route('students.edit', $student) }}" class="btn">
+        Edit Student
+    </a>
 
-<a href="/students">Back to Students</a>
+    <a href="{{ route('students.index') }}" class="btn btn-secondary">
+        Back
+    </a>
 
-</body>
-</html>
+</x-layouts.app>
