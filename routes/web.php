@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -6,13 +5,18 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
 
-// Public homepage
+// Homepage
 Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect()->route('students.index');
+    }
+
     return redirect()->route('login');
 });
 
 // Guest routes
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
