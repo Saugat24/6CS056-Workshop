@@ -33,10 +33,21 @@ Route::middleware('guest')->group(function () {
 // Authenticated routes
 Route::middleware('auth')->group(function () {
 
+    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    Route::resource('students', StudentController::class);
+    // Course search
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
+    // Course CRUD
     Route::resource('courses', CourseController::class);
+
+    // Student Fetch API
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
+    // Student CRUD
+    Route::resource('students', StudentController::class);
 });
