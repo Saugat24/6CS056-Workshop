@@ -1,52 +1,54 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <h1 class="mb-6 text-3xl font-bold tracking-tight text-slate-900">Students</h1>
 
-    <div style="margin-bottom: 25px;">
-        <a href="{{ route('students.create') }}" class="btn">
+    <div class="mb-6">
+        <a href="{{ route('students.create') }}" class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
             Create Student
         </a>
     </div>
 
-    <div style="margin-bottom: 15px;">
-        <h2>Search Students</h2>
+    <div class="mb-6 max-w-md">
+        <h2 class="mb-2 text-sm font-medium text-slate-700">Search Students</h2>
 
         <input
             type="text"
             id="studentSearch"
             placeholder="Search by name, email or phone..."
-            style="padding: 10px; width: 100%; max-width: 400px;"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
         >
     </div>
 
-    <p id="loadingMessage">Loading students...</p>
-    <p id="errorMessage" style="color: red;"></p>
-    <p id="emptyMessage" style="display: none;">No students found.</p>
+    <p id="loadingMessage" class="mb-4 text-sm text-slate-500" role="status">Loading students...</p>
+    <p id="errorMessage" class="mb-4 hidden text-sm text-red-600" role="alert"></p>
+    <p id="emptyMessage" class="mb-4 hidden text-sm text-slate-500">No students found.</p>
 
-    <table>
-        <thead>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">ID</th>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Name</th>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Email</th>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Phone</th>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Actions</th>
             </tr>
         </thead>
 
         <tbody id="studentsTableBody">
         </tbody>
-    </table>
+      </table>
+    </div>
 
-    <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center;">
-        <button type="button" id="previousButton" disabled>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" id="previousButton" class="min-w-24 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500" disabled>
             Previous
         </button>
 
-        <span id="pageNumber">Page 1</span>
+        <span id="pageNumber" class="text-sm font-medium text-slate-600">Page 1</span>
 
-        <button type="button" id="nextButton" disabled>
+        <button type="button" id="nextButton" class="min-w-24 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500" disabled>
             Next
         </button>
     </div>
@@ -79,11 +81,12 @@
 
                 activeController = new AbortController();
 
-                loadingMessage.style.display = 'block';
+                loadingMessage.classList.remove('hidden');
                 loadingMessage.textContent = 'Loading students...';
 
                 errorMessage.textContent = '';
-                emptyMessage.style.display = 'none';
+                errorMessage.classList.add('hidden');
+                emptyMessage.classList.add('hidden');
                 tableBody.innerHTML = '';
 
                 const search = searchInput.value.trim();
@@ -115,39 +118,49 @@
                         throw new Error('Invalid response received from server.');
                     }
 
-                    loadingMessage.style.display = 'none';
+                    loadingMessage.classList.add('hidden');
 
                     if (result.students.length === 0) {
-                        emptyMessage.style.display = 'block';
+                        emptyMessage.classList.remove('hidden');
                     } else {
                         result.students.forEach(student => {
                             const row = document.createElement('tr');
+                            row.className = 'divide-x divide-slate-100';
 
                             const idCell = document.createElement('td');
+                            idCell.className = 'whitespace-nowrap px-4 py-3 text-sm text-slate-600';
                             idCell.textContent = student.id;
 
                             const nameCell = document.createElement('td');
+                            nameCell.className = 'whitespace-nowrap px-4 py-3 text-sm font-medium text-slate-900';
                             nameCell.textContent = student.name;
 
                             const emailCell = document.createElement('td');
+                            emailCell.className = 'whitespace-nowrap px-4 py-3 text-sm text-slate-600';
                             emailCell.textContent = student.email;
 
                             const phoneCell = document.createElement('td');
+                            phoneCell.className = 'whitespace-nowrap px-4 py-3 text-sm text-slate-600';
                             phoneCell.textContent = student.phone;
 
                             const actionsCell = document.createElement('td');
+                            actionsCell.className = 'whitespace-nowrap px-4 py-3';
+                            const actions = document.createElement('div');
+                            actions.className = 'flex items-center gap-3 text-sm font-medium';
 
                             const viewLink = document.createElement('a');
                             viewLink.href = '/students/' + student.id;
                             viewLink.textContent = 'View';
+                            viewLink.className = 'text-indigo-600 hover:text-indigo-800';
 
                             const editLink = document.createElement('a');
                             editLink.href = '/students/' + student.id + '/edit';
                             editLink.textContent = 'Edit';
-                            editLink.style.marginLeft = '12px';
+                            editLink.className = 'text-indigo-600 hover:text-indigo-800';
 
-                            actionsCell.appendChild(viewLink);
-                            actionsCell.appendChild(editLink);
+                            actions.appendChild(viewLink);
+                            actions.appendChild(editLink);
+                            actionsCell.appendChild(actions);
 
                             row.appendChild(idCell);
                             row.appendChild(nameCell);
@@ -170,9 +183,10 @@
                         return;
                     }
 
-                    loadingMessage.style.display = 'none';
+                    loadingMessage.classList.add('hidden');
                     errorMessage.textContent =
                         'Unable to load students. ' + error.message;
+                    errorMessage.classList.remove('hidden');
                 }
             }
 
